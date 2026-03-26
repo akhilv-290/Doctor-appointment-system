@@ -1,0 +1,73 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+
+<div class="container mt-5">
+    <div class="card p-4 shadow">
+
+        <h3 class="text-center mb-4">✏️ Edit Profile</h3>
+
+        <form method="POST" enctype="multipart/form-data">
+            {% csrf_token %}
+
+            <div class="mb-3">
+                <label class="form-label">Username</label>
+                <input type="text" name="username" value="{{ user.username }}" class="form-control" required>
+            </div>
+
+            {% if patient %}
+            <div class="mb-3">
+                <label class="form-label">Phone</label>
+                <input type="text" name="phone" value="{{ patient.phone|default:'' }}" class="form-control">
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Address</label>
+                <textarea name="address" class="form-control">{{ patient.address|default:'' }}</textarea>
+            </div>
+            {% endif %}
+
+
+            {% if doctor %}
+            <hr>
+            <h5 class="mb-3">Doctor Details</h5>
+
+            <div class="mb-3 text-center">
+                <img id="preview"
+                     src="{% if doctor.image %}{{ doctor.image.url }}{% else %}{% static 'img/default-doctor.png' %}{% endif %}?{{ now|date:'U' }}"
+                     class="rounded-circle shadow"
+                     width="120" height="120"
+                     style="object-fit: cover;">
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Specialization</label>
+                <input type="text" name="specialization"
+                       value="{{ doctor.specialization|default:'' }}"
+                       class="form-control">
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Change Profile Picture</label>
+                <input type="file" name="image" class="form-control" onchange="previewImage(event)">
+            </div>
+            {% endif %}
+
+  
+            <button type="submit" class="btn btn-success w-100">
+                💾 Save Changes
+            </button>
+
+        </form>
+    </div>
+</div>
+
+
+<script>
+function previewImage(event) {
+    const img = document.getElementById('preview');
+    img.src = URL.createObjectURL(event.target.files[0]);
+}
+</script>
+
+{% endblock %}

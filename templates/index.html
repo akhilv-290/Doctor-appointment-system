@@ -1,0 +1,109 @@
+{%extends 'base.html'%}
+
+{%load static%}
+
+
+
+{%block content%}
+
+{%include 'header.html' %}
+
+<div class="container mt-4">
+
+</div>
+
+<div class="content-box">
+    <img src="{% static 'img/doctor1.jpg' %}" alt="Doctor">
+
+    <h3>
+        Our experienced doctors provide the best healthcare services.<br>
+        Book appointments easily and get professional consultation.<br><br>
+        <a href="/dashboard/" class="btn-glass">
+    <i class="bi bi-calendar-check"></i> Book Your Slot
+</a>
+    </h3>
+</div>
+
+<div class="text-center">
+
+</div>
+
+
+<section class="speciality-section">
+
+    <h2>Clinic and Specialities</h2>
+    <p class="subtitle">Find experienced doctors across all specialties</p>
+
+    <div class="speciality-container">
+
+
+        <a href="{% url 'doctor_list' %}?specialization=General Physician"
+            class="text-decoration-none text-dark">
+            <div class="speciality-card">
+                <div class="circle">
+                    <img src="{% static 'img/general.png' %}" alt="General Physician">
+                </div>
+                <p>General Physician</p>
+            </div>
+        </a>
+        <a href="{% url 'doctor_list' %}?specialization=Urology" class="text-decoration-none text-dark">
+            <div class="speciality-card">
+                <div class="circle">
+                    <img src="{% static 'img/urology.png' %}" alt="Urology">
+                </div>
+                <p>Urology</p>
+            </div>
+        </a>
+        <a href="{% url 'doctor_list' %}?specialization=Neurology" class="text-decoration-none text-dark">
+            <div class="speciality-card">
+                <div class="circle">
+                    <img src="{% static 'img/neurology.jpg' %}" alt="Neurology">
+                </div>
+                <p>Neurology</p>
+            </div>
+        </a>
+
+        <a href="{% url 'doctor_list' %}?specialization=Orthopedic"
+            class="text-decoration-none text-dark">
+            <div class="speciality-card">
+                <div class="circle">
+                    <img src="{% static 'img/ortho.jpg' %}" alt="Orthopedic">
+                </div>
+                <p>Orthopedic</p>
+            </div>
+        </a>
+
+        <a href="{% url 'doctor_list' %}?specialization=Cardiologist"
+            class="text-decoration-none text-dark">
+            <div class="speciality-card">
+                <div class="circle">
+                    <img src="{% static 'img/cardio.jpg' %}" alt="Cardiologist">
+                </div>
+                <p>Cardiologist</p>
+            </div>
+        </a>
+
+        <a href="{% url 'doctor_list' %}?specialization=Dentist" class="text-decoration-none text-dark">
+            <div class="speciality-card">
+                <div class="circle">
+                    <img src="{% static 'img/dentist.jpg' %}" alt="Dentist">
+                </div>
+                <p>Dentist</p>
+            </div>
+        </a>
+
+
+    </div>
+
+
+
+</section>
+
+
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+
+{%include 'footer.html' %}
+{% endblock %}

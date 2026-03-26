@@ -1,0 +1,175 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+{% include 'header.html' %}
+
+<div class="container mt-4">
+    <h2 class="text-center mb-4">👨‍⚕️ Doctor Dashboard</h2>
+    <div class="row text-center mb-4">
+        <div class="col-md-3">
+            <div class="card shadow-sm p-3">
+                <h6>Total</h6>
+                <h4>{{ appointments.count }}</h4>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card shadow-sm p-3 text-warning">
+                <h6>Pending</h6>
+                <h4>{{ pending_count }}</h4>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card shadow-sm p-3 text-success">
+                <h6>Approved</h6>
+                <h4>{{ approved_count }}</h4>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card shadow-sm p-3 text-danger">
+                <h6>Rejected</h6>
+                <h4>{{ rejected_count }}</h4>
+            </div>
+        </div>
+    </div>
+
+
+    <form method="GET" id="searchForm" class="row g-2 mb-3">
+        <div class="col-md-6">
+            <input type="text" name="q" id="searchInput" class="form-control" placeholder="Search patient..."
+                value="{{ request.GET.q }}">
+        </div>
+
+        <div class="col-md-6">
+            <input type="date" name="date" id="dateInput" class="form-control" value="{{ request.GET.date }}">
+        </div>
+    </form>
+
+    <div id="loading" style="display:none; text-align:center;">
+        <p>🔄 Loading...</p>
+    </div>
+
+
+    <div class="card shadow">
+        <div class="card-body">
+
+            {% if appointments %}
+
+            <table class="table table-hover text-center align-middle">
+                <thead class="table-dark">
+                    <tr>
+                        <th>Patient</th>
+                        <th>Age</th>
+                        <th>Gender</th>
+                        <th>Date</th>
+                        <th>Time</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for appt in appointments %}
+                    <tr>
+                        <td>{{ appt.patient.user.username }}</td>
+                        <td>{{ appt.patient.age }}</td>
+                        <td>{{ appt.patient.gender|title }}</td>
+                        <td>{{ appt.date }}</td>
+                        <td>{{ appt.time }}</td>
+
+                        <td>
+                            <span class="badge 
+                                {% if appt.status == 'pending' %}bg-warning
+                                {% elif appt.status == 'approved' %}bg-success
+                                {% else %}bg-danger{% endif %}">
+                                {{ appt.status|title }}
+                            </span>
+                        </td>
+
+                        <td>
+                            <button onclick="confirmAction('{% url 'update_status' appt.id 'approved' %}')"
+                                class="btn btn-success btn-sm">✔</button>
+
+                            <button onclick="confirmAction('{% url 'update_status' appt.id 'rejected' %}')"
+                                class="btn btn-danger btn-sm">✖</button>
+
+                            <button onclick="showPatient(
+                                '{{ appt.patient.user.username }}',
+                                '{{ appt.patient.age }}',
+                                '{{ appt.patient.gender }}',
+                                '{{ appt.patient.phone }}',
+                                '{{ appt.patient.address|escapejs }}'
+                            )" class="btn btn-info btn-sm">👤</button>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+
+            {% else %}
+            <div class="text-center p-5">
+                <h5>No appointments yet 😴</h5>
+                <p class="text-muted">Appointments will appear here</p>
+            </div>
+            {% endif %}
+
+        </div>
+    </div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+<script>
+    function confirmAction(url) {
+        Swal.fire({
+            title: 'Are you sure?',
+            icon: 'warning',
+            showCancelButton: true,
+            confirmButtonText: 'Yes'
+        }).then((result) => {
+            if (result.isConfirmed) {
+                window.location.href = url;
+            }
+        });
+    }
+
+    function showPatient(name, age, gender, phone, address) {
+        Swal.fire({
+            title: '👤 Patient Details',
+            html: `
+            <div style="text-align:left;">
+                <p><b>Name:</b> ${name}</p>
+                <p><b>Age:</b> ${age}</p>
+                <p><b>Gender:</b> ${gender}</p>
+                <p><b>Phone:</b> ${phone}</p>
+                <p><b>Address:</b> ${address}</p>
+            </div>
+        `,
+            icon: 'info',
+            confirmButtonText: 'Close'
+        });
+    }
+
+    const searchInput = document.getElementById('searchInput');
+    const dateInput = document.getElementById('dateInput');
+    const form = document.getElementById('searchForm');
+
+    let timer;
+
+    searchInput.addEventListener('keyup', function () {
+        clearTimeout(timer);
+        timer = setTimeout(() => {
+            form.submit();
+        }, 500);
+    });
+
+    dateInput.addEventListener('change', function () {
+        form.submit();
+    });
+
+    form.addEventListener('submit', function () {
+        document.getElementById('loading').style.display = 'block';
+    });
+</script>
+
+{% endblock %}

@@ -1,0 +1,67 @@
+.content-box {
+    background-color: white;
+    display: flex;
+    align-items: center;  
+    gap: 30px;            
+}
+
+.content-box img {
+    width: 250px;
+    border-radius: 10px;
+}
+
+.speciality-section {
+    text-align: center;
+    padding: 80px 20px;
+    background-color: white;
+}
+
+.speciality-section h2 {
+    font-size: 28px;
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    color: #666;
+    margin-bottom: 50px;
+}
+
+.speciality-container {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    flex-wrap: wrap;
+}
+
+.speciality-card {
+    text-align: center;
+}
+
+.circle {
+    width: 150px;
+    height: 150px;
+    background: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: auto;
+    position: relative;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+    transition: 0.3s ease;
+}
+
+.circle img {
+    width: 60px;
+}
+
+.circle:hover {
+    transform: translateY(-10px);
+}
+
+
+.speciality-card p {
+    margin-top: 15px;
+    font-weight: 500;
+}
+

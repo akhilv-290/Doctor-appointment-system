@@ -1,0 +1,49 @@
+<footer class="footer-modern mt-5">
+    <div class="container py-5">
+
+        <div class="row text-center text-md-start">
+            <div class="col-md-4 mb-4">
+                <h4 class="fw-bold brand">🩺 MedBook</h4>
+                <p class="footer-desc">
+                    Smart healthcare at your fingertips. Book appointments,
+                    connect with doctors, and manage your health easily.
+                </p>
+            </div>
+
+          
+            <div class="col-md-4 mb-4">
+                <h5 class="fw-bold">Quick Links</h5>
+                <ul class="list-unstyled footer-links">
+                    <li><a href="/">Home</a></li>
+                    <li><a href="{% url 'about' %}">About</a></li>
+                    <li><a href="{% url 'contact' %}">Contact</a></li>
+                    {% if request.user.is_authenticated %}
+                    <li><a href="{% url 'dashboard' %}">Dashboard</a></li>
+                    {% endif %}
+                </ul>
+            </div>
+
+          
+            <div class="col-md-4 mb-4">
+                <h5 class="fw-bold">Connect With Us</h5>
+
+                <div class="social-box">
+                    <a href="#"><i class="bi bi-facebook"></i></a>
+                    <a href="#"><i class="bi bi-instagram"></i></a>
+                    <a href="#"><i class="bi bi-twitter"></i></a>
+                    <a href="#"><i class="bi bi-linkedin"></i></a>
+                </div>
+
+                <p class="mt-3 email">📧 support@medbook.com</p>
+            </div>
+
+        </div>
+
+        <hr>
+
+        <p class="text-center copyright">
+            © 2026 MedBook. All rights reserved.
+        </p>
+
+    </div>
+</footer>

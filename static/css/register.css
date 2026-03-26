@@ -1,0 +1,79 @@
+/* Background */
+body {
+    background: linear-gradient(135deg, #74ebd5, #ACB6E5);
+    min-height: 100vh;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Center container */
+.container {
+    max-width: 500px;
+}
+
+/* Card-style form */
+.container form {
+    background: #ffffff;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+}
+
+/* Heading */
+h2 {
+    text-align: center;
+    font-weight: 600;
+    color: #333;
+}
+
+/* Labels */
+label {
+    font-weight: 500;
+    color: #555;
+}
+
+/* Inputs */
+input,
+select {
+    border-radius: 8px !important;
+    padding: 10px;
+    border: 1px solid #ccc;
+    transition: 0.3s ease;
+}
+
+/* Focus effect */
+input:focus,
+select:focus {
+    border-color: #5a67d8;
+    box-shadow: 0 0 5px rgba(90, 103, 216, 0.5);
+}
+
+/* Button */
+button {
+    width: 100%;
+    padding: 10px;
+    border-radius: 8px;
+    background: #5a67d8;
+    border: none;
+    color: white;
+    font-weight: 600;
+    transition: 0.3s ease;
+}
+
+/* Button hover */
+button:hover {
+    background: #434190;
+}
+
+/* Doctor section */
+#doctor-fields {
+    background: #f9f9ff;
+    padding: 15px;
+    border-radius: 10px;
+    border: 1px solid #e0e0ff;
+}
+
+/* Error message */
+.alert {
+    border-radius: 8px;
+    font-size: 14px;
+}
